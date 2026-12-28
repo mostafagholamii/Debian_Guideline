@@ -126,7 +126,7 @@ export function PrintableCheatSheet({
           <div className="flex items-end justify-between pb-4 mb-5 border-b-2 border-[#A80030]">
             <div>
               <h1 className="font-display text-2xl font-bold tracking-tight text-[#18191B]">
-                Debian Field Guide — Quick Reference
+                Debian_Guideline — Quick Reference
               </h1>
               <p className="text-xs text-[#5D626A] mt-0.5">
                 Debian 12 (bookworm) &amp; 13 (trixie) · Maintenance, Terminal Basics &amp; Safe Recovery

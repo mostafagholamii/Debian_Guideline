@@ -124,7 +124,7 @@ export function SearchModal({
       className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4"
       role="dialog"
       aria-modal="true"
-      aria-label="Search Debian Field Guide"
+      aria-label="Search Debian_Guideline"
     >
       <div
         className="fixed inset-0 bg-black/50 backdrop-blur-[1px]"

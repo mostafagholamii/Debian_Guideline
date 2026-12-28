@@ -12,7 +12,7 @@ export function ImageWithFallback({
   src,
   alt,
   className = '',
-  fallbackTitle = 'Debian Field Guide',
+  fallbackTitle = 'Debian_Guideline',
 }: ImageWithFallbackProps) {
   const [failed, setFailed] = useState(false);
 

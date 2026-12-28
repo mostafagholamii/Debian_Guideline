@@ -1,0 +1,12 @@
+Package: debian-guideline
+Version: 1.0.0
+Section: doc
+Priority: optional
+Architecture: all
+Maintainer: Debian_Guideline Contributors <parsaghlmi@gmail.com>
+Depends: python3
+Homepage: https://github.com/parsaghlmi/Debian_Guideline
+Description: Debian_Guideline interactive beginner guide and Terminal Lab
+ Offline-ready Debian 12 & 13 handbook covering safe apt updates, dependency
+ cleanup, disk space checks, systemd logs, SMB/UFW unit file sharing, custom
+ Markdown notes, gamified learning journey, and 14 languages (including RTL).

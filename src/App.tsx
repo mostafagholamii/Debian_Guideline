@@ -574,7 +574,7 @@ function AppContent() {
                   <ImageWithFallback
                     src={GUIDE_IMAGES.hero}
                     alt="Matte charcoal laptop showing a clean terminal beside a crimson-spined technical manual on a concrete desk"
-                    fallbackTitle="Debian Field Guide"
+                    fallbackTitle="Debian_Guideline"
                     className="w-full h-full object-cover object-left"
                   />
                 </div>

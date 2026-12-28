@@ -107,7 +107,7 @@ export interface TranslationStrings {
 export type TranslationKey = keyof TranslationStrings;
 
 const EN: TranslationStrings = {
-  brand: 'Debian Field Guide',
+  brand: 'Debian_Guideline',
   navJourney: 'Journey',
   navMaintenance: 'Maintenance',
   navSmb: 'SMB Units',

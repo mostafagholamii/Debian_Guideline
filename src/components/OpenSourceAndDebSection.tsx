@@ -6,15 +6,15 @@ type FileTab = 'script' | 'control' | 'desktop' | 'license' | 'readme';
 
 export function OpenSourceAndDebSection() {
   const { t } = useI18n();
-  const [pkgName, setPkgName] = useState('debian-field-guide');
+  const [pkgName, setPkgName] = useState('debian-guideline');
   const [version, setVersion] = useState('1.0.0');
-  const [maintainer, setMaintainer] = useState('Your Name <you@example.com>');
-  const [repoUrl, setRepoUrl] = useState('https://github.com/your-username/debian-field-guide');
+  const [maintainer, setMaintainer] = useState('Debian_Guideline Contributors <parsaghlmi@gmail.com>');
+  const [repoUrl, setRepoUrl] = useState('https://github.com/parsaghlmi/Debian_Guideline');
   const [activeTab, setActiveTab] = useState<FileTab>('script');
   const [copied, setCopied] = useState(false);
 
   const safePkg = useMemo(
-    () => pkgName.toLowerCase().replace(/[^a-z0-9-]/g, '-').replace(/-+/g, '-') || 'debian-field-guide',
+    () => pkgName.toLowerCase().replace(/[^a-z0-9-]/g, '-').replace(/-+/g, '-') || 'debian-guideline',
     [pkgName]
   );
 
@@ -30,24 +30,26 @@ export function OpenSourceAndDebSection() {
 set -euo pipefail
 
 # Build static web assets first
-npm ci
 npm run build
 
 PKG_DIR="build/${buildDir}"
 rm -rf "$PKG_DIR"
 mkdir -p "$PKG_DIR/DEBIAN"
 mkdir -p "$PKG_DIR/usr/share/${safePkg}"
+mkdir -p "$PKG_DIR/usr/bin"
 mkdir -p "$PKG_DIR/usr/share/applications"
+mkdir -p "releases"
 
 # Copy built app and launcher files
 cp -r dist/* "$PKG_DIR/usr/share/${safePkg}/"
-cp packaging/control "$PKG_DIR/DEBIAN/control"
-cp packaging/${safePkg}.desktop "$PKG_DIR/usr/share/applications/"
+sed "s/^Version:.*/Version: ${safeVersion}/" packaging/control > "$PKG_DIR/DEBIAN/control"
+install -m 755 packaging/${safePkg}-launcher.py "$PKG_DIR/usr/bin/${safePkg}"
+install -m 644 packaging/${safePkg}.desktop "$PKG_DIR/usr/share/applications/"
 
 # Package into a lightweight architecture-independent .deb
-dpkg-deb --build --root-owner-group "$PKG_DIR"
-echo "Created build/${buildDir}.deb"
-echo "Install locally with: sudo apt install ./build/${buildDir}.deb"`;
+dpkg-deb --build --root-owner-group "$PKG_DIR" "releases/${buildDir}.deb"
+echo "Created releases/${buildDir}.deb"
+echo "Install locally with: sudo apt install ./releases/${buildDir}.deb"`;
 
     const control = `Package: ${safePkg}
 Version: ${safeVersion}
@@ -55,17 +57,17 @@ Section: doc
 Priority: optional
 Architecture: all
 Maintainer: ${maintainer}
-Depends: xdg-utils
+Depends: python3
 Homepage: ${repoUrl}
-Description: Interactive Debian beginner guide and Terminal Lab
+Description: Debian_Guideline interactive beginner guide and Terminal Lab
  Offline-friendly field guide covering safe apt updates, dependency cleanup,
  disk space checks, systemd logs, SMB/UFW unit sharing, and a gamified
  learning journey with 14 UI languages.`;
 
     const desktop = `[Desktop Entry]
-Name=Debian Field Guide
+Name=Debian_Guideline
 Comment=Interactive Debian beginner guide & Terminal Lab
-Exec=xdg-open /usr/share/${safePkg}/index.html
+Exec=/usr/bin/${safePkg}
 Icon=help-browser
 Terminal=false
 Type=Application
@@ -93,7 +95,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.`;
 
-    const readme = `# Debian Field Guide
+    const readme = `# Debian_Guideline
 
 Interactive beginner guide for Debian 12 & 13: safe updates, dependency cleanup,
 disk space checks, journalctl logs, SMB/UFW unit sharing, custom Markdown notes,

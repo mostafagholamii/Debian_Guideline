@@ -1,5 +1,5 @@
 {
-  "name": "Debian Field Guide",
+  "name": "Debian_Guideline",
   "description": "A practical beginner's handbook for Debian Linux covering safe package updates, dependency cleanup, disk space checks, system logs, and essential terminal commands.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
