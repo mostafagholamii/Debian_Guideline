@@ -41,7 +41,7 @@ sudo apt install ./releases/debian-guideline_1.0.0_all.deb
 Replace the URL if you forked the repository:
 
 ```bash
-curl -LO https://raw.githubusercontent.com/parsaghlmi/Debian_Guideline/main/releases/debian-guideline_1.0.0_all.deb
+curl -LO https://raw.githubusercontent.com/mostafagholamii/Debian_Guideline/main/releases/debian-guideline_1.0.0_all.deb
 sudo apt install ./debian-guideline_1.0.0_all.deb
 ```
 
